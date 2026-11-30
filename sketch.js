@@ -1,8 +1,7 @@
 // Mariana Cuello, Isabella Tobón, Sara Serpa
 // Proyecto final - Mundo Musical: "Recordar es vivir"
 // Memorias en estéreo - Un viaje por los recuerdos a través de la música de Bacilos
-// Música: fragmentos de 40 segundos de canciones de Bacilos,
-// usados solo con fines académicos. Los derechos son de sus autores.
+// Música: fragmentos de 40 segundos de canciones de Bacilos - usados solo con fines académicos. Los derechos son de sus autores.
 
 let escenaActual = 0;
 
@@ -16,20 +15,20 @@ let estrellasEncendidas = [false, false, false, false, false];
 let corazones = [];
 
 // ANIMACIONES NUEVAS
-let salidaFotos = 0;     // 0 = fotos dentro de la maleta, 1 = afuera
-let alphaPolaroid = 0;   // transparencia de la foto en Tabaco y Chanel
-let aperturaPuerta = 0;  // 0 = puerta cerrada, 1 = abierta
+let salidaFotos = 0; 
+let alphaPolaroid = 0;
+let aperturaPuerta = 0;
 
-// MÚSICA (p5.sound)
-let musica = [];         // aquí se guardan las 6 canciones
-let musicaActual = null; // la canción que está sonando
-let amplitud;            // mide el volumen de la canción
-let fft;                 // separa la canción en graves, medios y agudos
+// MÚSICA
+let musica = [];
+let musicaActual = null;
+let amplitud;
+let fft;
 
-// Valores de la música que se actualizan en cada frame
-let nivel = 0;    // volumen (de 0 a 1)
-let bajos = 0;    // energía de los graves (de 0 a 255, casi siempre entre 150 y 250)
-let agudos = 0;   // energía de los agudos (de 0 a 255, casi siempre entre 30 y 120)
+// Valores de la música
+let nivel = 0;
+let bajos = 0; 
+let agudos = 0;
 
 let archivosMusica = [
   "musica/mi-primer-millon.mp3",
@@ -52,7 +51,7 @@ let fotoCaraluna;
 // BAÚL (portada cerrado, galería abierto)
 let baulCerrado;
 let baulAbierto;
-let baulY = 105; // dónde empieza el baúl abierto en la galería
+let baulY = 105;
 
 // CANCIONES
 let canciones = [
@@ -73,7 +72,7 @@ let significados = [
   "Recordar a quienes ya no están"
 ];
 
-// CARGAR ARCHIVOS ANTES DE EMPEZAR
+// archivos
 let fotosBacilos = [], visitados = new Set(), historia = 0, transicion = null;
 let volumen = 0.6, giro = 0;
 function preload() {
@@ -85,7 +84,7 @@ function preload() {
     musica[i] = loadSound(archivosMusica[i]);
   }
 
-  // Fotos de la galería (una por canción)
+  // Fotos de la galería
   fotosGaleria[0] = loadImage("fotos/galeria-1-mi-primer-millon.jpg");
   fotosGaleria[1] = loadImage("fotos/galeria-2-tabaco-y-chanel.jpg");
   fotosGaleria[2] = loadImage("fotos/galeria-3-perderme-contigo.jpg");
@@ -117,7 +116,7 @@ function setup() {
   document.querySelector("canvas").style.display = "block";
   cargarTipografias();
 
-  // Analizadores de sonido: escuchan lo que esté sonando
+  // Aescuchan lo que esté sonando
   amplitud = new p5.Amplitude();
   fft = new p5.FFT();
 
@@ -136,7 +135,7 @@ function reproducirCancion(numero) {
 
   musicaActual = musica[numero];
   musicaActual.setVolume(volumen);
-  musicaActual.setLoop(true); // el fragmento se repite
+  musicaActual.setLoop(true);
   musicaActual.play();
 }
 
@@ -192,7 +191,6 @@ function draw() {
   }
 
   if (escenaActual === 8) escenaBacilos();
-  // El reproductor aparece en todas las escenas de canciones
   if (escenaActual >= 2 && escenaActual <= 7) {
     reproductor();
   }
@@ -280,7 +278,7 @@ function galeria() {
   botonVolver();
 }
 
-// BOTÓN PARA VOLVER A LA PORTADA (aparece en todas las pantallas menos la portada)
+// BOTÓN PARA VOLVER A LA PORTADA
 function botonVolver() {
   push();
   noStroke();
